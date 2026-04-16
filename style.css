@@ -1,5 +1,6 @@
 * {
   box-sizing: border-box;
+  transition: all 0.2s ease;
 }
 
 :root {
@@ -35,8 +36,12 @@ body::before {
 }
 
 @keyframes moveGlow {
-  0%   { transform: translate(0, 0); }
-  100% { transform: translate(200px, 150px); }
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(200px, 150px);
+  }
 }
 
 /* ── LAYOUT ── */
@@ -62,12 +67,15 @@ body {
 /* ── DISPLAY ── */
 
 #display {
-  font-size: clamp(32px, 6vw, 64px);
-  font-weight: 600;
+  font-size: clamp(48px, 8vw, 80px);
+  font-weight: 700;
   color: var(--text-color);
   text-align: center;
   margin: 40px auto 0;
   width: 100%;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(123, 97, 255, 0.4);
+  font-family: 'Courier New', monospace;
 }
 
 /* ── ANALOG CLOCK ── */
@@ -79,6 +87,7 @@ body {
   margin: 20px auto 15px;
   position: relative;
   flex-shrink: 0;
+  opacity: 0.65;
 }
 
 .center-dot {
@@ -96,14 +105,14 @@ body {
 .hand {
   width: 3px;
   height: clamp(60px, 12vw, 90px);
-  background: linear-gradient(to top, #e6ff00, #aaff00);
+  background: linear-gradient(to top, #7b61ff, #00d4ff);
   position: absolute;
   top: 50%;
   left: 50%;
   transform-origin: 50% 100%;
   transform: translate(-50%, -100%) rotate(0deg);
   border-radius: 3px;
-  box-shadow: 0 0 10px #e6ff00, 0 0 25px #e6ff00, 0 0 50px rgba(230, 255, 0, 0.6);
+  box-shadow: 0 0 15px rgba(123, 97, 255, 0.6);
   z-index: 1;
 }
 
@@ -123,6 +132,7 @@ body {
   top: 50%;
   left: 50%;
   transform-origin: center;
+  opacity: 0.4;
 }
 
 .tick.big {
@@ -144,6 +154,7 @@ body {
   left: 50%;
   color: #aaa;
   font-size: 11px;
+  opacity: 0.5;
 }
 
 /* ── LAPS ── */
@@ -176,16 +187,37 @@ body {
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(15px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.lap-title { font-weight: 500; color: var(--lap-title); }
-.lap-time  { text-align: center; font-weight: 600; color: var(--lap-title); }
-.lap-diff  { text-align: right; color: var(--lap-diff); font-size: 12px; }
+.lap-title {
+  font-weight: 500;
+  color: var(--lap-title);
+}
+.lap-time {
+  text-align: center;
+  font-weight: 600;
+  color: var(--lap-title);
+}
+.lap-diff {
+  text-align: right;
+  color: var(--lap-diff);
+  font-size: 12px;
+}
 
-.fastest { color: #4cff88 !important; }
-.slowest { color: #ff4d6d !important; }
+.fastest {
+  color: #4cff88 !important;
+}
+.slowest {
+  color: #ff4d6d !important;
+}
 
 /* ── BOTTOM CONTROLS ── */
 
@@ -219,6 +251,11 @@ body {
   overflow: hidden;
 }
 
+.btn-circle:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
 .btn-circle::before {
   content: "";
   position: absolute;
@@ -246,12 +283,20 @@ body {
   height: 22px;
 }
 
-.btn-circle:hover  { transform: scale(1.1); }
-.btn-circle:active { transform: scale(0.9); }
+.btn-circle:hover {
+  transform: scale(1.1);
+}
+.btn-circle:active {
+  transform: scale(0.9);
+}
 
 @keyframes pulseGlow {
-  0%   { box-shadow: 0 0 10px #7b61ff; }
-  100% { box-shadow: 0 0 25px #7b61ff, 0 0 40px rgba(123, 97, 255, 0.5); }
+  0% {
+    box-shadow: 0 0 10px #7b61ff;
+  }
+  100% {
+    box-shadow: 0 0 25px #7b61ff, 0 0 40px rgba(123, 97, 255, 0.5);
+  }
 }
 
 /* theme toggle */
@@ -273,13 +318,23 @@ button {
   font-family: inherit;
   transition: transform 0.2s ease;
 }
-button:hover  { transform: translateY(-2px); }
-button:active { transform: scale(0.95); }
+button:hover {
+  transform: translateY(-2px);
+}
+button:active {
+  transform: scale(0.95);
+}
 
 /* ── RIPPLE ── */
 @keyframes ripple {
-  from { transform: scale(0); opacity: 1; }
-  to   { transform: scale(3); opacity: 0; }
+  from {
+    transform: scale(0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
 }
 
 /* ── LIGHT MODE ── */
@@ -298,10 +353,18 @@ body.light-mode::before {
   background: radial-gradient(circle, rgba(123, 97, 255, 0.1), transparent 70%);
 }
 
-body.light-mode .number { color: #333; }
-body.light-mode .tick   { background: #555; }
-body.light-mode .tick.big { background: #111; }
-body.light-mode .theme-toggle { background: rgba(0,0,0,0.07); }
+body.light-mode .number {
+  color: #333;
+}
+body.light-mode .tick {
+  background: #555;
+}
+body.light-mode .tick.big {
+  background: #111;
+}
+body.light-mode .theme-toggle {
+  background: rgba(0, 0, 0, 0.07);
+}
 
 /* ── RESPONSIVE ── */
 
@@ -314,7 +377,9 @@ body.light-mode .theme-toggle { background: rgba(0,0,0,0.07); }
   }
 
   #display {
-    font-size: clamp(28px, 8vw, 44px);
+    font-size: 72px;
+    font-weight: 700;
+    letter-spacing: 2px;
     margin-top: 50px;
   }
 

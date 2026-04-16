@@ -130,7 +130,7 @@ function reset() {
 
 function lap() {
   if (!isRunning && time === 0) {
-    alert("Start the stopwatch first.");
+    ("Stalertart the stopwatch first.");
     return;
   }
 
@@ -209,4 +209,12 @@ document.addEventListener("click", function (e) {
 
 function toggleTheme() {
   document.body.classList.toggle("light-mode");
+}
+
+const btn = document.getElementById("toggleBtn");
+
+if (isRunning) {
+  btn.style.background = "#ff6b6b"; // red-ish pause
+} else {
+  btn.style.background = "#7b61ff"; // purple start
 }
