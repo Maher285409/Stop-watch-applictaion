@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stopwatch</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <button class="theme-toggle" onclick="toggleTheme()">🌗</button>
+
+      <div id="display">00:00:00</div>
+
+      <div class="clock">
+        <div class="ticks"></div>
+        <div class="numbers"></div>
+        <div class="hand"></div>
+        <div class="center-dot"></div>
+      </div>
+
+      <div id="laps"></div>
+
+      <div class="bottom">
+        <div class="controls">
+          <div class="btn-circle" id="toggleBtn" onclick="toggle()">
+            <i data-lucide="play"></i>
+          </div>
+          <div class="btn-circle" onclick="lap()">
+            <i data-lucide="flag"></i>
+          </div>
+          <div class="btn-circle" onclick="reset()">
+            <i data-lucide="rotate-ccw"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
