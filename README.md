@@ -40,12 +40,4 @@ The goal of this project is to understand time-based functions, event handling, 
 
 ---
 
-## 📷 Preview
 
-(Add a screenshot here)
-
----
-
-## 🔗 Live Demo
-
-(Add your deployed link here)
